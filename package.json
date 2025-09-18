@@ -1,0 +1,71 @@
+{
+  "name": "simple-ticketing-tool",
+  "version": "1.0.0",
+  "description": "A modern, responsive ticketing system for managing support tickets with priority levels and status tracking",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "start-node": "npx http-server -p 8000 -c-1",
+    "dev": "python -m http.server 3000",
+    "build": "echo 'No build step required for static HTML'",
+    "test": "echo 'No tests specified'",
+    "lint": "echo 'No linting configured'",
+    "deploy": "echo 'Deploy to Netlify via GitHub integration'",
+    "serve": "npx http-server . -p 8000 -o"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/simple-ticketing-tool.git"
+  },
+  "keywords": [
+    "ticketing",
+    "support",
+    "help-desk",
+    "ticket-management",
+    "customer-service",
+    "html",
+    "css",
+    "javascript",
+    "responsive",
+    "modern-ui"
+  ],
+  "author": {
+    "name": "Your Name",
+    "email": "your.email@example.com",
+    "url": "https://your-website.com"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/yourusername/simple-ticketing-tool/issues"
+  },
+  "homepage": "https://github.com/yourusername/simple-ticketing-tool#readme",
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ],
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "dependencies": {},
+  "config": {
+    "port": "8000"
+  },
+  "files": [
+    "index.html",
+    "README.md",
+    "netlify.toml",
+    ".gitignore"
+  ],
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/yourusername"
+  },
+  "private": false,
+  "type": "module"
+}

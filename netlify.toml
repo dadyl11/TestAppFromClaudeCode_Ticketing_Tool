@@ -1,0 +1,132 @@
+# Netlify configuration for Simple Ticketing Tool
+# https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  # Directory to publish (current directory since we have index.html in root)
+  publish = "."
+  
+  # No build command needed for static HTML
+  # command = ""
+
+[build.environment]
+  # Environment variables (if needed in future)
+  # NODE_VERSION = "18"
+
+# Redirect rules
+[[redirects]]
+  # Handle SPA routing (if you add client-side routing later)
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  # Only apply this rule if the requested file doesn't exist
+  conditions = {Role = ["admin"], Country = ["US"]}
+
+# Security headers
+[[headers]]
+  # Apply to all routes
+  for = "/*"
+  
+  [headers.values]
+    # Security headers
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    
+    # Content Security Policy (adjust as needed)
+    Content-Security-Policy = '''
+      default-src 'self';
+      script-src 'self' 'unsafe-inline';
+      style-src 'self' 'unsafe-inline';
+      img-src 'self' data: https:;
+      font-src 'self' data:;
+      connect-src 'self';
+      media-src 'self';
+      object-src 'none';
+      child-src 'none';
+      worker-src 'none';
+      frame-ancestors 'none';
+      form-action 'self';
+      base-uri 'self';
+      manifest-src 'self';
+    '''
+    
+    # Cache control for static assets
+    Cache-Control = "public, max-age=3600"
+
+# Cache static assets longer
+[[headers]]
+  for = "*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+# Custom error pages (create these files if needed)
+# [[redirects]]
+#   from = "/404"
+#   to = "/404.html"
+#   status = 404
+
+# Performance optimizations
+[build.processing]
+  skip_processing = false
+
+[build.processing.css]
+  bundle = true
+  minify = true
+
+[build.processing.js]
+  bundle = true
+  minify = true
+
+[build.processing.html]
+  pretty_urls = true
+
+[build.processing.images]
+  compress = true
+
+# Plugin configuration (optional)
+# [[plugins]]
+#   package = "@netlify/plugin-lighthouse"
+  
+# Environment-specific settings
+[context.production]
+  # Production-specific settings
+  environment = { NODE_ENV = "production" }
+
+[context.deploy-preview]
+  # Deploy preview settings
+  # command = "npm run build:preview"
+
+[context.branch-deploy]
+  # Branch deploy settings
+  # command = "npm run build:staging"
+
+# Forms handling (if you add contact forms later)
+# [[plugins]]
+#   package = "netlify-plugin-form-submissions"
+
+# Analytics (optional)
+# [[plugins]]
+#   package = "@netlify/plugin-google-analytics"
+#   [plugins.inputs]
+#     googleAnalytics = "GA_MEASUREMENT_ID"
